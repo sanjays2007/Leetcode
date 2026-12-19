@@ -1,4 +1,12 @@
 class Solution:
     def kidsWithCandies(self, candies: list[int], extraCandies: int) -> list[bool]:
-        
-            return [c+extraCandies >= max(candies) for c in candies]    
+        max_candies = max(candies)
+        result = []
+
+        for c in candies:
+            if c + extraCandies >= max_candies:
+                result.append(True)
+            else:
+                result.append(False)
+
+        return result
